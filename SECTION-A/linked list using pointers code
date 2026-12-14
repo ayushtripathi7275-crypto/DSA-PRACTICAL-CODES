@@ -1,0 +1,129 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+
+// Structure of node
+struct Node
+{
+    int data;
+    struct Node *next;
+};
+
+// Head pointer
+struct Node *head = NULL;
+
+// Insert element at end
+void insert()
+{
+    struct Node *newNode, *temp;
+    int value;
+
+    newNode = (struct Node*)malloc(sizeof(struct Node));
+
+    printf("Enter value: ");
+    scanf("%d", &value);
+
+    newNode->data = value;
+    newNode->next = NULL;
+
+    if (head == NULL)
+    {
+        head = newNode;
+    }
+    else
+    {
+        temp = head;
+
+        while (temp->next != NULL)
+        {
+            temp = temp->next;
+        }
+
+        temp->next = newNode;
+    }
+
+    printf("Node inserted successfully!\n");
+}
+
+// Delete first node
+void deleteNode()
+{
+    struct Node *temp;
+
+    if (head == NULL)
+    {
+        printf("List is Empty!\n");
+        return;
+    }
+
+    temp = head;
+
+    printf("Deleted element: %d\n", temp->data);
+
+    head = head->next;
+
+    free(temp);
+}
+
+// Display linked list
+void display()
+{
+    struct Node *temp;
+
+    if (head == NULL)
+    {
+        printf("List is Empty!\n");
+        return;
+    }
+
+    temp = head;
+
+    printf("Linked List: ");
+
+    while (temp != NULL)
+    {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+
+    printf("NULL\n");
+}
+
+// Main function
+int main()
+{
+    int choice;
+
+    while (1)
+    {
+        printf("\n--- LINKED LIST USING POINTERS ---\n");
+        printf("1. Insert\n");
+        printf("2. Delete\n");
+        printf("3. Display\n");
+        printf("4. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                insert();
+                break;
+
+            case 2:
+                deleteNode();
+                break;
+
+            case 3:
+                display();
+                break;
+
+            case 4:
+                return 0;
+
+            default:
+                printf("Invalid Choice!\n");
+        }
+    }
+}

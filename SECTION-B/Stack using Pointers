@@ -1,0 +1,139 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+
+// Structure of node
+struct Node
+{
+    int data;
+    struct Node *next;
+};
+
+// Top pointer
+struct Node *top = NULL;
+
+// PUSH operation
+void push()
+{
+    struct Node *newNode;
+    int value;
+
+    newNode = (struct Node*)malloc(sizeof(struct Node));
+
+    if (newNode == NULL)
+    {
+        printf("Memory allocation failed!\n");
+        return;
+    }
+
+    printf("Enter value: ");
+    scanf("%d", &value);
+
+    newNode->data = value;
+    newNode->next = top;
+
+    top = newNode;
+
+    printf("Element inserted successfully!\n");
+}
+
+// POP operation
+void pop()
+{
+    struct Node *temp;
+
+    if (top == NULL)
+    {
+        printf("Stack Underflow!\n");
+    }
+    else
+    {
+        temp = top;
+
+        printf("Deleted element: %d\n", temp->data);
+
+        top = top->next;
+
+        free(temp);
+    }
+}
+
+// PEEK operation
+void peek()
+{
+    if (top == NULL)
+    {
+        printf("Stack is Empty!\n");
+    }
+    else
+    {
+        printf("Top element: %d\n", top->data);
+    }
+}
+
+// DISPLAY operation
+void display()
+{
+    struct Node *temp;
+
+    if (top == NULL)
+    {
+        printf("Stack is Empty!\n");
+    }
+    else
+    {
+        temp = top;
+
+        printf("Stack elements:\n");
+
+        while (temp != NULL)
+        {
+            printf("%d\n", temp->data);
+            temp = temp->next;
+        }
+    }
+}
+
+// Main function
+int main()
+{
+    int choice;
+
+    while (1)
+    {
+        printf("\n--- STACK USING POINTERS ---\n");
+        printf("1. PUSH\n");
+        printf("2. POP\n");
+        printf("3. PEEK\n");
+        printf("4. DISPLAY\n");
+        printf("5. EXIT\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                push();
+                break;
+
+            case 2:
+                pop();
+                break;
+
+            case 3:
+                peek();
+                break;
+
+            case 4:
+                display();
+                break;
+
+            case 5:
+                return 0;
+
+            default:
+                printf("Invalid Choice!\n");
+        }
+    }
+}
